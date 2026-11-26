@@ -1,0 +1,57 @@
+[package]
+name = "orkestrator"
+description = "Локальный настольный оркестратор задач"
+authors = ["Orkestrator contributors"]
+version = "0.1.0"
+edition = "2024"
+autobins = false
+rust-version = "1.93.1"
+
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+
+[dependencies]
+serde_json = "1"
+url = "2"
+percent-encoding = "2"
+tauri = { optional = true, version = "2", default-features = false, features = ["wry", "x11", "dbus"] }
+rusqlite = {version="0.43.0", default-features=false, features= ["bundled", "backup", "limits", "functions"] }
+sha2 = "0.11.1"
+tempfile = "3"
+libc = "0.2"
+gtk = { version = "0.18", optional = true }
+zip = { version = "=9.8.2", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[features]
+test-fixtures = []
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:tauri-build", "dep:gtk"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+strip = true
+
+[[bin]]
+name = "orkestrator"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[dependencies.serde]
+version = "1"
+features = ["derive"]
+
+
+[dependencies.tokio]
+version = "1.54"
+features = ["io-util", "net", "process", "sync", "time", "rt", "macros"]
+
+[[bin]]
+name = "fixture_cli"
+path = "src/bin/fixture_cli.rs"
+required-features = ["test-fixtures"]
+

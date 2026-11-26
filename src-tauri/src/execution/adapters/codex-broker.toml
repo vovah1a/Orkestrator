@@ -1,0 +1,1 @@
+mcp_servers.orkestrator = { command = "/run/ork/delegate-mcp", args = ["--broker"], required = true, enabled_tools = ["delegate_start", "delegate_status", "delegate_result", "delegate_cancel"], default_tools_approval_mode = "approve" }

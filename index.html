@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оркестратор</title><script type="module" src="/src/main.ts"></script></head>
+<body>
+<header class="topbar">
+  <div class="topbar-title"><span class="app-name"><span class="brand-mark" aria-hidden="true">⋈</span>Оркестратор</span></div>
+  <button type="button" class="btn" id="settingsBtn">Настройки пространства</button>
+  <button type="button" class="btn" id="usageBtn">Статистика</button>
+  <button type="button" class="btn" id="historyBtn">История задач</button>
+  <label class="theme-picker">Тема <select id="theme"><option value="system">Системная</option><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
+  <nav class="mobile-navigation" aria-label="Навигация"><a href="#board">К доске</a><a href="#desk">К задаче</a></nav>
+</header>
+<main class="dispatch-space">
+  <header class="dispatch-heading"><div><h1>Диспетчерская</h1><p class="dispatch-subtitle" id="summary" role="status"></p></div>
+  <button type="button" class="btn btn-primary" id="createBtn">+ Новая задача</button></header>
+  <p class="status-error" id="error" role="alert" hidden></p>
+  <div class="dispatch-layout">
+    <section class="dispatch-board" id="board" aria-label="Доска задач">
+      <div class="board-toolbar"><label>Проект <select id="projectFilter"><option value="">Все проекты</option></select></label><label><input id="showCompleted" type="checkbox"> Завершённые</label></div>
+      <div class="board-lanes" id="lanes"></div><button type="button" class="btn" id="moreTasks" hidden>Ещё задачи</button>
+    </section>
+    <section class="chat decision-desk" id="desk" aria-label="Выбранная задача">
+      <p id="empty" class="desk-empty">Выберите задачу на доске или создайте новую.</p>
+      <div id="selected" hidden>
+        <header class="chat-head"><div class="chat-title-row"><h2 class="panel-title" id="taskTitle" tabindex="-1"></h2></div><p class="chat-repo" id="meta"></p><button class="btn" id="chatUsage">Расход чата</button></header>
+        <div class="task-decision"><p id="decision"></p><div id="version"></div><div class="task-list-actions"><button id="start" class="btn" disabled>Запустить</button><button id="stop" class="btn" hidden>Остановить</button><button id="approve" class="btn" hidden>Утвердить версию</button><button id="returnVersion" class="btn" hidden>Вернуть с комментарием</button><button id="archive" class="btn" hidden></button></div></div>
+        <div class="desk-tabs" role="tablist" aria-label="Содержимое задачи">
+          <button id="chatTab" role="tab" aria-controls="chatPane" aria-selected="true">Обсуждение</button>
+          <button id="stagesTab" role="tab" aria-controls="stagesPane" aria-selected="false" tabindex="-1">Этапы и параметры</button>
+        </div>
+        <section id="chatPane" class="discussion-panel" role="tabpanel" aria-labelledby="chatTab">
+          <button id="prevMessages" class="btn" hidden>Предыдущие сообщения</button>
+          <div class="messages" id="messages" tabindex="0" aria-label="Сообщения"></div>
+          <form class="composer" id="compose"><label class="visually-hidden" for="body">Сообщение</label><textarea id="body" placeholder="Сообщение или уточнение…" rows="2"></textarea><button class="btn btn-primary">Отправить</button></form>
+        </section>
+        <section id="stagesPane" class="task-details" role="tabpanel" aria-labelledby="stagesTab" hidden><div id="plan"></div><div id="versions"></div><button id="moreVersions" class="btn" hidden>Предыдущие версии</button></section>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog class="dialog-wide" id="usage" aria-labelledby="usageTitle"><section class="dialog-card">
+  <header class="dialog-head"><h2 id="usageTitle">Статистика токенов</h2><button class="btn" data-close>Закрыть</button></header>
+  <div class="dialog-body"><label>Группировка<select id="usageGroup"><option value="model">Модели</option><option value="chat">Чаты</option><option value="workflow">Типы задач</option><option value="stage">Этапы</option></select></label>
+  <div class="toolbar-actions" id="usageFilters"></div><button class="btn" id="usageReset" hidden>Сбросить фильтры</button>
+  <p id="usageSummary" role="status"></p><table id="usageTable"><thead><tr><th>Группа</th><th>Попытки</th><th>Вход</th><th>Выход</th><th>Кэш</th><th>Известный расход</th></tr></thead><tbody id="usageRows"></tbody></table>
+  <div class="toolbar-actions"><button class="btn" id="groupPrev" hidden>Предыдущие группы</button><button class="btn" id="groupNext" hidden>Следующие группы</button></div>
+  <h3>Попытки</h3><div id="usageDetails"></div><div class="toolbar-actions"><button class="btn" id="detailPrev" hidden>Предыдущие попытки</button><button class="btn" id="detailNext" hidden>Следующие попытки</button></div></div></section></dialog>
+<dialog id="exitDialog" aria-labelledby="exitTitle"><form method="dialog" class="dialog-card"><div class="dialog-head"><h2 id="exitTitle">Остановить задачи и выйти?</h2></div>
+  <div class="dialog-body"><p>Приложение остановит выполнение и снимет задачи с очереди. Результаты сохранятся в истории.</p></div>
+  <footer class="dialog-foot"><button class="btn" value="cancel" autofocus>Продолжить работу</button><button class="btn btn-primary" value="exit">Остановить и выйти</button></footer>
+</form></dialog>
+<dialog id="create" aria-labelledby="createTitle"><form class="dialog-card" id="newTask"><div class="dialog-head"><h2 id="createTitle">Новая задача</h2></div>
+  <div class="dialog-body"><label>Название<input id="title" maxlength="1024" required autofocus></label>
+  <label>Описание<textarea id="description" rows="3" required></textarea></label>
+  <label>Проект<select id="newProject"></select></label><label>Процесс<select id="newWorkflow"></select></label></div>
+  <footer class="dialog-foot"><button class="btn" type="button" data-close>Отмена</button><button class="btn btn-primary">Создать задачу</button></footer>
+</form></dialog>
+<dialog class="dialog-wide" id="history" aria-labelledby="historyTitle"><div class="dialog-card"><div class="dialog-head"><h2 id="historyTitle">История задач</h2><button class="btn" data-close>Закрыть</button></div>
+  <div class="dialog-body"><div class="history-filters"><label>Поиск<input type="search" id="search"></label><label>Проект<select id="historyProject"></select></label>
+  <label>Статус<select id="historyStatus"><option value="">Все</option><option value="completed">Завершена</option><option value="stopped">Остановлена</option><option value="interrupted">Прервана</option></select></label>
+  <label>Дата<input id="date" type="date"></label></div><div id="historyItems"></div><button id="moreHistory" class="btn" hidden>Ещё задачи</button></div></div></dialog>
+<dialog class="dialog-wide" id="settings" aria-labelledby="settingsTitle"><div class="dialog-card">
+<header class="dialog-head"><h2 id="settingsTitle">Настройки пространства</h2><button class="btn" id="settingsClose">Закрыть</button></header>
+<div class="dialog-body settings-grid"><nav aria-label="Каталог"><label>Раздел<select id="section"></select></label>
+<label>Объект<select id="entity"></select></label><div id="catalogActions" class="toolbar-actions"></div></nav>
+<form id="settingsForm"><p id="settingsError" role="alert" class="status-error"></p><div id="fields"></div>
+<div class="toolbar-actions"><button class="btn btn-primary" id="saveSettings">Сохранить</button><button type="button" class="btn" id="resetSettings">Отменить</button><button type="button" class="btn" id="previewBtn">Предпросмотр плана</button></div>
+<div id="preview"></div></form></div>
+<section class="dialog-body" aria-labelledby="transferHeading"><h3 id="transferHeading">Перенос пространства</h3><p>Архив включает все чаты и вложения. Рабочие папки проектов, CLI и их авторизация понадобятся на новом устройстве.</p>
+<div class="toolbar-actions"><button class="btn" id="exportBtn">Экспортировать все данные</button><button class="btn" id="importBtn">Импортировать данные</button><button class="btn" id="transferCancel" hidden>Отменить перенос</button></div>
+<div id="importPreview" hidden><p id="importCounts"></p><div id="importMapping"></div>
+<label><input id="importConfirm" type="checkbox">Заменить всё текущее пространство. Его резервная копия сохранится на этом устройстве.</label>
+<div class="toolbar-actions"><button class="btn btn-primary" id="importApply" disabled>Восстановить пространство</button><button class="btn" id="importDiscard">Отменить импорт</button></div></div>
+<p id="transferStatus" role="status"></p></section></div></dialog>
+</body></html>

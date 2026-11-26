@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Локальное главное окно",
+  "windows": ["main"],
+  "permissions": ["allow-workspace-query", "allow-workspace-dispatch", "allow-subscribe", "allow-select-attachment", "allow-read-artifact", "allow-probe-connection", "allow-export-workspace", "allow-cancel-transfer", "allow-prepare-archive-import", "allow-confirm-archive-import", "allow-discard-archive-import", "core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-close", "core:window:allow-destroy"]
+}

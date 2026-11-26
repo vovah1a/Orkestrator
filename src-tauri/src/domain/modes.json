@@ -1,0 +1,48 @@
+[
+  {
+    "id": "speed",
+    "name": "Скорость",
+    "defaults": {
+      "responseTokens": 1024,
+      "timeoutMinutes": 10,
+      "maxAttempts": 1,
+      "maxCycles": 1,
+      "effort": "low",
+      "checks": "minimal"
+    }
+  },
+  {
+    "id": "quality",
+    "name": "Качество",
+    "defaults": {
+      "responseTokens": 4096,
+      "contextTokens": 16384,
+      "effort": "high",
+      "checks": "extended"
+    }
+  },
+  {
+    "id": "reliability",
+    "name": "Надёжность",
+    "defaults": {
+      "checks": "strict",
+      "maxAttempts": 3,
+      "maxCycles": 2,
+      "unknownUsage": "stop"
+    }
+  },
+  {
+    "id": "economy",
+    "name": "Экономия",
+    "defaults": {
+      "contextTokens": 4096,
+      "responseTokens": 512,
+      "tokenBudget": 8192,
+      "maxAttempts": 1,
+      "maxCycles": 0,
+      "effort": "low",
+      "cache": true,
+      "compressContext": true
+    }
+  }
+]

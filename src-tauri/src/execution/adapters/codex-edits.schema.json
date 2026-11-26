@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "stage": { "type": "string" },
+    "summary": { "type": "string" },
+    "criteriaMet": { "type": "boolean" },
+    "edits": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": { "type": "string", "enum": ["write"] },
+              "path": { "type": "string" },
+              "content": { "type": "string" }
+            },
+            "required": ["op", "path", "content"]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": { "type": "string", "enum": ["delete"] },
+              "path": { "type": "string" }
+            },
+            "required": ["op", "path"]
+          }
+        ]
+      }
+    }
+  },
+  "required": ["stage", "summary", "criteriaMet", "edits"]
+}

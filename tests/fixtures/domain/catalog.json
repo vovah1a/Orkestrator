@@ -1,0 +1,525 @@
+{
+  "connections": [
+    {
+      "enabled": true,
+      "network": "unknown",
+      "contextLimit": null,
+      "capabilities": [],
+      "parameters": {},
+      "secretRef": null,
+      "args": [],
+      "envRefs": [],
+      "id": "demo-astra",
+      "name": "Демо · Astra CLI (не проверено)",
+      "kind": "cli",
+      "modelId": "gpt-6.2-astra",
+      "command": "codex"
+    },
+    {
+      "enabled": true,
+      "network": "external",
+      "contextLimit": null,
+      "capabilities": [],
+      "parameters": {},
+      "secretRef": "EXAMPLE_MODEL_KEY",
+      "id": "demo-api",
+      "name": "Демо · API (не проверено)",
+      "kind": "api",
+      "modelId": "example-model",
+      "adapter": "example-http",
+      "endpoint": "https://example.invalid/v1"
+    },
+    {
+      "enabled": true,
+      "network": "offline",
+      "contextLimit": null,
+      "capabilities": [],
+      "parameters": {},
+      "secretRef": null,
+      "id": "demo-local",
+      "name": "Демо · локальная среда (не проверено)",
+      "kind": "local",
+      "transport": "http",
+      "modelId": "example-local",
+      "adapter": "example-http",
+      "endpoint": "http://127.0.0.1:8000/v1"
+    }
+  ],
+  "projects": [
+    {
+      "id": "demo-development",
+      "name": "Демо · Разработка",
+      "description": "",
+      "folder": "/example/work",
+      "defaults": {},
+      "policy": {
+        "allowedConnectionIds": null,
+        "allowedModelIds": null,
+        "allowedKinds": null,
+        "externalNetwork": true,
+        "readFiles": true,
+        "writeFiles": true,
+        "commands": true,
+        "tools": true,
+        "allowedTools": null,
+        "allowedFolders": null,
+        "protectedFolders": [],
+        "requireApproval": true,
+        "unknownUsage": "continue",
+        "tokenBudget": null,
+        "contextTokens": null,
+        "responseTokens": null,
+        "maxAttempts": null,
+        "maxCycles": null,
+        "maxSubagents": null,
+        "timeoutMinutes": null,
+        "durationMinutes": null,
+        "parallelism": null
+      }
+    },
+    {
+      "id": "demo-editorial",
+      "name": "Демо · Материалы",
+      "description": "Пример без рабочей папки.",
+      "folder": null,
+      "defaults": {},
+      "policy": {
+        "allowedConnectionIds": null,
+        "allowedModelIds": null,
+        "allowedKinds": null,
+        "externalNetwork": true,
+        "readFiles": true,
+        "writeFiles": true,
+        "commands": true,
+        "tools": true,
+        "allowedTools": null,
+        "allowedFolders": null,
+        "protectedFolders": [],
+        "requireApproval": false,
+        "unknownUsage": "continue",
+        "tokenBudget": null,
+        "contextTokens": null,
+        "responseTokens": null,
+        "maxAttempts": null,
+        "maxCycles": null,
+        "maxSubagents": null,
+        "timeoutMinutes": null,
+        "durationMinutes": null,
+        "parallelism": null
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "development",
+      "name": "Разработка",
+      "defaults": {},
+      "stages": [
+        {
+          "id": "analysis",
+          "name": "Анализ",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": "analyst",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "spec",
+          "name": "Спецификация",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": "specAuthor",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "specReview",
+          "name": "Рецензия спецификации",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "spec",
+          "role": "specReviewer",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "approval",
+          "name": "Утверждение спецификации",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "approval": true,
+          "type": "manual"
+        },
+        {
+          "id": "decomposition",
+          "name": "Декомпозиция",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": "decomposer",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "development",
+          "name": "Разработка",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": "smallExecutor",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "largeDevelopment",
+          "name": "Большая неделимая задача",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": "largeExecutor",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "codeReview",
+          "name": "Кодревью",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "development",
+          "role": "codeReviewer",
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "testing",
+          "name": "Тестирование",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "specReview",
+          "role": "tester",
+          "requiredCapabilities": [],
+          "type": "model"
+        }
+      ],
+      "retiredStageIds": []
+    },
+    {
+      "id": "research",
+      "name": "Исследование",
+      "defaults": {},
+      "stages": [
+        {
+          "id": "question",
+          "name": "Постановка вопроса",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "evidence",
+          "name": "Анализ материалов",
+          "inputs": "Предоставленные источники",
+          "output": "Выводы со ссылками",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        }
+      ],
+      "retiredStageIds": []
+    },
+    {
+      "id": "writing",
+      "name": "Работа с текстом",
+      "defaults": {},
+      "stages": [
+        {
+          "id": "draft",
+          "name": "Черновик",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "edit",
+          "name": "Редактирование",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        }
+      ],
+      "retiredStageIds": []
+    },
+    {
+      "id": "analysis",
+      "name": "Анализ данных",
+      "defaults": {},
+      "stages": [
+        {
+          "id": "summary",
+          "name": "Разбор данных",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "interpret",
+          "name": "Интерпретация",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        }
+      ],
+      "retiredStageIds": []
+    },
+    {
+      "id": "translation",
+      "name": "Перевод",
+      "defaults": {},
+      "stages": [
+        {
+          "id": "translate",
+          "name": "Перевод текста",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "role": null,
+          "requiredCapabilities": [],
+          "type": "model"
+        },
+        {
+          "id": "proof",
+          "name": "Вычитка",
+          "inputs": "",
+          "output": "",
+          "settings": {},
+          "access": {
+            "externalNetwork": false,
+            "command": false,
+            "readPaths": [],
+            "writePaths": []
+          },
+          "successRoute": "next",
+          "errorRoute": "stop",
+          "approval": false,
+          "type": "manual"
+        }
+      ],
+      "retiredStageIds": []
+    }
+  ],
+  "modes": [
+    {
+      "id": "speed",
+      "name": "Скорость",
+      "defaults": {
+        "responseTokens": 1024,
+        "timeoutMinutes": 10,
+        "maxAttempts": 1,
+        "maxCycles": 1,
+        "effort": "low",
+        "checks": "minimal"
+      }
+    },
+    {
+      "id": "quality",
+      "name": "Качество",
+      "defaults": {
+        "responseTokens": 4096,
+        "contextTokens": 16384,
+        "effort": "high",
+        "checks": "extended"
+      }
+    },
+    {
+      "id": "reliability",
+      "name": "Надёжность",
+      "defaults": {
+        "checks": "strict",
+        "maxAttempts": 3,
+        "maxCycles": 2,
+        "unknownUsage": "stop"
+      }
+    },
+    {
+      "id": "economy",
+      "name": "Экономия",
+      "defaults": {
+        "contextTokens": 4096,
+        "responseTokens": 512,
+        "tokenBudget": 8192,
+        "maxAttempts": 1,
+        "maxCycles": 0,
+        "effort": "low",
+        "cache": true,
+        "compressContext": true
+      }
+    }
+  ],
+  "global": {
+    "fallbackConnectionIds": [],
+    "effort": "medium",
+    "instructions": "",
+    "contextTokens": 8192,
+    "responseTokens": 2048,
+    "timeoutMinutes": 30,
+    "maxAttempts": 3,
+    "maxCycles": 3,
+    "maxSubagents": 0,
+    "durationMinutes": 120,
+    "parallelism": 1,
+    "tokenBudget": null,
+    "checks": "standard",
+    "unknownUsage": "continue",
+    "cache": false,
+    "compressContext": false,
+    "connectionId": "demo-astra"
+  }
+}

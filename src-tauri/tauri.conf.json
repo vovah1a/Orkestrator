@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Orkestrator",
+  "version": "0.1.0",
+  "identifier": "local.orkestrator.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "label": "main", "title": "Оркестратор", "width": 1100, "height": 720 }],
+    "security": {
+      "capabilities": ["main"],
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' ipc: http://ipc.localhost; base-uri 'none'; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true, "targets": ["deb"], "icon": ["icons/icon.png"], "category": "Development",
+    "linux": { "deb": { "desktopTemplate": "linux.desktop", "depends": ["libc6", "bubblewrap", "util-linux", "git", "ca-certificates"] } }
+  }
+}

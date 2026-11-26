@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "stage": {"type": "string"},
+    "summary": {"type": "string"},
+    "criteriaMet": {"type": "boolean"},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewed": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"id": {"type": "string"}, "digest": {"type": "string"}},
+          "required": ["id", "digest"]
+        },
+        "tests": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}
+      },
+      "required": ["reviewed", "tests"]
+    }
+  },
+  "required": ["stage", "summary", "criteriaMet", "evidence"]
+}

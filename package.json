@@ -1,0 +1,22 @@
+{
+  "name": "orkestrator",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && vite build",
+    "check": "tsc --noEmit",
+    "tauri": "tauri",
+    "test": "tsc -p tsconfig.test.json && node scripts/ui-test.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.5"
+  }
+}

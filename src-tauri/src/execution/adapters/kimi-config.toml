@@ -1,0 +1,17 @@
+default_model="kimi-code/kimi-for-coding"
+telemetry=false
+builtin_product_skills=false
+[providers."managed:kimi-code"]
+type="kimi"
+base_url="https://api.kimi.com/coding/v1"
+oauth={storage="file",key="oauth/kimi-code"}
+[models."kimi-code/kimi-for-coding"]
+provider="managed:kimi-code"
+model="kimi-for-coding"
+max_context_size=262144
+[watch]
+enabled=false
+
+[loop_control]
+max_attempts_per_step=1
+max_steps_per_turn=1

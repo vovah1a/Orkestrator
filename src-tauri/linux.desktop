@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Оркестратор
+Comment=Локальное управление задачами и этапами разработки
+Exec=orkestrator
+Icon=orkestrator
+Terminal=false
+Categories=Development;
